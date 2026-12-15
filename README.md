@@ -1,52 +1,51 @@
-# 🎓 Institut Management — Full-Stack Academic & Student Management System
+# Institut Management
 
-![Hackathon](https://img.shields.io/badge/Event-8--Hour_Hackathon_Project-E11D24?style=for-the-badge)
-![React](https://img.shields.io/badge/React_Frontend-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Node.js](https://img.shields.io/badge/Node.js_Backend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![License](https://img.shields.io/badge/Type-Educative_Open_Source-10B981?style=for-the-badge)
+A prototype built during an 8-hour hackathon. The UI is titled "AI Agent Institute" and has three role screens: Manager, Formateur and Student. The Manager and Student screens talk to a small FastAPI backend.
 
-## 📖 Overview
+## What works
 
-**Institut Management** was engineered during an intensive **8-hour Hackathon** to digitize academic institute operations, student records, attendance tracking, and course administration through a decoupled REST API backend and a responsive React dashboard.
+**Manager: CV screening**
+- Upload a PDF CV and enter comma-separated keywords.
+- The backend (`POST /analyze_cv`) extracts the PDF text with PyPDF2 and matches each keyword as a whole word, ignoring case.
+- The result shows Accepted or Rejected (accepted when at least one keyword matches), how many keywords matched, a preview made of the first three sentences, and a short summary.
+- Keyword sets can be saved as named profiles. Profiles are stored in the browser's `localStorage`.
 
----
+**Student**
+- Generate CV text from a form (name, skills, education, goals, experience) with `POST /student_generate_cv`.
+- Upload a project file with `POST /student_upload_project`.
 
-## ✨ Key Capabilities
+## Limits
 
-- **Student & Enrollment Directory:** Add, update, search, and filter enrolled students across departments and classes.
-- **Course & Schedule Administration:** Manage instructors, subjects, and classroom assignments.
-- **Decoupled Full-Stack Architecture:**
-  - `manager-backend/`: RESTful API handling business logic, data validation, and persistence.
-  - `my-react-app/`: Interactive SPA dashboard for administrators and staff.
+- The "AI" labels are placeholders. There is no machine-learning model: screening is keyword matching, and the generated CV is a text template.
+- Uploaded projects are kept in a Python list in memory. Only the student name and file name are recorded, and everything is lost when the server restarts. The `GET /get_projects` endpoint exists but the frontend does not use it.
+- The Formateur screen is a static mock-up with hard-coded text. Its button does nothing.
+- There is no database, authentication, or tests. Student records, courses, schedules and attendance are not implemented.
+- The frontend calls `http://127.0.0.1:8000` directly, and the backend allows requests from any origin.
 
----
-
-## 🗂️ Repository Structure
+## Structure
 
 ```text
 institut-management/
-├── manager-backend/     # Node.js / Express REST API backend
-└── my-react-app/        # React frontend administration dashboard
+├── manager-backend/   # FastAPI app (main.py)
+└── my-react-app/      # React + Vite frontend
 ```
 
----
+## Run locally
 
-## 🚀 Running Locally
+The repository has no `requirements.txt`. The backend imports `fastapi`, `uvicorn`, `PyPDF2` and `reportlab`, and FastAPI form and file handling needs `python-multipart`.
 
 ```bash
-# 1. Start the Backend API
+# Backend (http://127.0.0.1:8000)
 cd manager-backend
-npm install
-npm start
+pip install fastapi uvicorn PyPDF2 reportlab python-multipart
+python main.py
 
-# 2. Start the React Frontend
-cd ../my-react-app
+# Frontend (in a second terminal)
+cd my-react-app
 npm install
 npm run dev
 ```
 
----
+## Author
 
-## 👨‍💻 Author
-
-**Wajdi** — [@wajdi0mk](https://github.com/wajdi0mk)
+Wajdi, [@wajdi0mk](https://github.com/wajdi0mk)
